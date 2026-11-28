@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divergent CuKi · small games studio</title>
+<meta name="description" content="Divergent CuKi makes small, juicy games. Different direction, same origin.">
+<style>
+  /* brand palette: cream #FFF6EA, dough #F2B05E, chocolate #2E1A12, teal #13756B, orange #D9622B */
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;
+    background:#FFF6EA;color:#2E1A12;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  .mark{width:120px;height:120px;position:relative}
+  .mark .cookie{position:absolute;inset:18px;border-radius:50%;background:#F2B05E;box-shadow:inset -8px -8px 0 #d9963f}
+  .mark .cookie i{position:absolute;width:11px;height:11px;border-radius:50%;background:#2E1A12}
+  .mark .ray{position:absolute;right:-30px;height:8px;width:60px;border-radius:4px;transform-origin:left center}
+  .ray.t{top:48px;background:#13756B;transform:rotate(-18deg)} .ray.o{top:62px;background:#D9622B;transform:rotate(18deg)}
+  h1{margin:0;font-size:clamp(34px,8vw,56px);letter-spacing:.02em;line-height:1}
+  h1 span{display:block;font-size:.55em;color:#D9622B;letter-spacing:.12em;margin-top:6px}
+  .motto{margin:0;font-size:18px;color:#13756B;font-style:italic}
+  .games{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .games a{display:block;min-width:220px;padding:16px 22px;border-radius:18px;background:#2E1A12;color:#FFF6EA;text-decoration:none;font-weight:800;font-size:20px;
+    box-shadow:0 5px 0 #13756B}
+  .games a small{display:block;font-weight:500;font-size:14px;opacity:.75;margin-top:4px}
+  .games a:hover{transform:translateY(-2px)}
+  footer{font-size:14px;opacity:.75} footer a{color:#13756B}
+</style>
+</head>
+<body>
+  <div class="mark" aria-hidden="true">
+    <div class="ray t"></div><div class="ray o"></div>
+    <div class="cookie"><i style="left:22px;top:20px"></i><i style="left:50px;top:30px"></i><i style="left:30px;top:52px"></i><i style="left:58px;top:58px"></i></div>
+  </div>
+  <h1>DIVERGENT<span>CuKi</span></h1>
+  <p class="motto">Different direction, same origin.</p>
+  <div class="games">
+    <a href="https://nikluc.github.io/world-shifter/">World Shifter<small>Rotate the world, land the ball. Free in your browser.</small></a>
+  </div>
+  <footer>Contact: <a href="mailto:support@divergentcuki.com">support@divergentcuki.com</a></footer>
+</body>
+</html>
