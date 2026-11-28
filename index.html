@@ -2,40 +2,312 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Divergent CuKi · small games studio</title>
-<meta name="description" content="Divergent CuKi makes small, juicy games. Different direction, same origin.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Divergent CuKi Studio · indie games</title>
+<meta name="description" content="Divergent CuKi Studio makes small, juicy games you can pick up in seconds. Different direction, same origin. Play World Shifter free in your browser.">
+<meta name="theme-color" content="#0c0820">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://divergentcuki.com/">
+<meta property="og:title" content="Divergent CuKi Studio">
+<meta property="og:description" content="Small, juicy games. Different direction, same origin.">
+<meta property="og:image" content="https://divergentcuki.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-  /* brand palette: cream #FFF6EA, dough #F2B05E, chocolate #2E1A12, teal #13756B, orange #D9622B */
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;
-    background:#FFF6EA;color:#2E1A12;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
-  .mark{width:120px;height:120px;position:relative}
-  .mark .cookie{position:absolute;inset:18px;border-radius:50%;background:#F2B05E;box-shadow:inset -8px -8px 0 #d9963f}
-  .mark .cookie i{position:absolute;width:11px;height:11px;border-radius:50%;background:#2E1A12}
-  .mark .ray{position:absolute;right:-30px;height:8px;width:60px;border-radius:4px;transform-origin:left center}
-  .ray.t{top:48px;background:#13756B;transform:rotate(-18deg)} .ray.o{top:62px;background:#D9622B;transform:rotate(18deg)}
-  h1{margin:0;font-size:clamp(34px,8vw,56px);letter-spacing:.02em;line-height:1}
-  h1 span{display:block;font-size:.55em;color:#D9622B;letter-spacing:.12em;margin-top:6px}
-  .motto{margin:0;font-size:18px;color:#13756B;font-style:italic}
-  .games{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .games a{display:block;min-width:220px;padding:16px 22px;border-radius:18px;background:#2E1A12;color:#FFF6EA;text-decoration:none;font-weight:800;font-size:20px;
-    box-shadow:0 5px 0 #13756B}
-  .games a small{display:block;font-weight:500;font-size:14px;opacity:.75;margin-top:4px}
-  .games a:hover{transform:translateY(-2px)}
-  footer{font-size:14px;opacity:.75} footer a{color:#13756B}
+  /* ---- Divergent CuKi Studio: retro-arcade theme -------------------------------------------- */
+  @font-face { font-family: "Press Start 2P"; src: url("fonts/PressStart2P-Regular.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --bg: #0c0820; --bg2: #160f33; --panel: #1d1442; --line: #3a2d7a;
+    --ink: #f3f0ff; --dim: #b8b0dc;
+    --red: #ff3b5c; --orange: #ff8a1f; --yellow: #ffd93d; --green: #3ee07a; --cyan: #2fc4ff; --violet: #9b5cff;
+    --dough: #e5a456; --choc: #2e1a12;
+    --px: "Press Start 2P", ui-monospace, monospace;
+    --rainbow: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--cyan), var(--violet));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  img { image-rendering: pixelated; max-width: 100%; height: auto; display: block; }
+  a { color: var(--cyan); }
+  ::selection { background: var(--violet); color: #fff; }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; image-rendering: pixelated; }
+  body::after { /* CRT scanlines */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+  .px { font-family: var(--px); letter-spacing: .02em; line-height: 1.5; }
+
+  /* pixel-cornered boxes: clip the corners in 4px steps */
+  .pix { clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+
+  /* ---- nav ---- */
+  header { position: sticky; top: 0; z-index: 40; background: rgba(12, 8, 32, .88); backdrop-filter: blur(6px); border-bottom: 4px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 18px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-family: var(--px); font-size: 12px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand b { color: var(--orange); font-weight: 400; }
+  nav { margin-left: auto; display: flex; gap: 6px; }
+  nav a { font-family: var(--px); font-size: 10px; color: var(--dim); text-decoration: none; padding: 10px 12px; }
+  nav a:hover, nav a:focus-visible { color: var(--yellow); }
+  nav a:hover::before { content: "▶ "; color: var(--yellow); }
+  @media (max-width: 640px) { nav a:not(.navplay) { display: none; } .brand span { display: none; } }
+
+  /* ---- buttons ---- */
+  .btn { --c: var(--green); --s: #1f9a4e; display: inline-flex; align-items: center; gap: 12px; font-family: var(--px); font-size: 13px; color: #0b1a10;
+    text-decoration: none; background: var(--c); padding: 16px 22px 20px; box-shadow: inset 0 -6px 0 var(--s), inset 0 4px 0 rgba(255,255,255,.35);
+    transition: transform .08s steps(2); cursor: pointer; border: 0; }
+  .btn:hover { transform: translateY(-3px); }
+  .btn:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--s); }
+  .btn.alt { --c: var(--panel); --s: #0f0a26; color: var(--ink); box-shadow: inset 0 -6px 0 var(--s), inset 0 0 0 4px var(--line); }
+  .btn.small { font-size: 10px; padding: 11px 14px 14px; }
+  .navplay { --c: var(--orange); --s: #b4560c; color: #1d0c00 !important; }
+
+  /* ---- hero ---- */
+  .hero { min-height: calc(100svh - 68px); display: grid; place-items: center; text-align: center; padding: 40px 0 70px; position: relative; }
+  .hero .logo { width: min(620px, 92vw); margin: 0 auto; filter: drop-shadow(0 0 28px rgba(155, 92, 255, .35)); animation: bob 2.4s steps(4) infinite; cursor: pointer; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tag { font-family: var(--px); font-size: clamp(11px, 2.4vw, 16px); margin: 26px 0 10px; background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--dim); max-width: 560px; margin: 0 auto 30px; }
+  .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .press { margin-top: 44px; font-family: var(--px); font-size: 11px; color: var(--yellow); animation: blink 1.1s steps(2) infinite; text-decoration: none; display: inline-block; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---- sections ---- */
+  section { padding: 90px 0; }
+  .eyebrow { font-family: var(--px); font-size: 11px; color: var(--orange); margin: 0 0 14px; }
+  h2 { font-family: var(--px); font-weight: 400; font-size: clamp(20px, 4vw, 30px); line-height: 1.35; margin: 0 0 18px; }
+  .rule { height: 8px; width: 120px; background: var(--rainbow); margin: 0 0 40px; image-rendering: pixelated;
+    -webkit-mask: linear-gradient(90deg, #000 0 85%, transparent 85% 88%, #000 88% 92%, transparent 92% 95%, #000 95%); mask: linear-gradient(90deg, #000 0 85%, transparent 85% 88%, #000 88% 92%, transparent 92% 95%, #000 95%); }
+
+  /* ---- games ---- */
+  .game { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; background: var(--panel); padding: 44px; position: relative;
+    box-shadow: inset 0 0 0 4px var(--line); }
+  .badge { display: inline-block; font-family: var(--px); font-size: 9px; padding: 8px 10px; background: var(--green); color: #06200f; margin-bottom: 16px; }
+  .badge.wip { background: var(--yellow); color: #2a2000; }
+  .game h3 { font-family: var(--px); font-weight: 400; font-size: clamp(18px, 3vw, 26px); margin: 0 0 14px; line-height: 1.35; }
+  .game h3 .w { color: #fff; } .game h3 .s { color: var(--yellow); }
+  .game p { color: var(--dim); margin: 0 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .chips li { font-family: var(--px); font-size: 9px; padding: 8px 10px; background: var(--bg2); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 28px; }
+  .stats div { background: var(--bg2); padding: 14px 10px; text-align: center; box-shadow: inset 0 0 0 2px var(--line); }
+  .stats b { display: block; font-family: var(--px); font-weight: 400; font-size: 18px; color: var(--cyan); }
+  .stats span { font-size: 13px; color: var(--dim); }
+  .phones { position: relative; aspect-ratio: 1 / 1.08; width: 100%; max-width: 520px; margin: 0 auto; }
+  .phone { position: absolute; width: 44%; border: 6px solid #2a2250; background: #000; box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 0 4px #120c2c; border-radius: 26px; overflow: hidden; }
+  .phone img { image-rendering: auto; width: 100%; height: auto; }
+  .phone:nth-child(1) { left: 0; top: 9%; transform: rotate(-7deg); }
+  .phone:nth-child(2) { left: 50%; top: 0; transform: translateX(-50%); z-index: 2; }
+  .phone:nth-child(3) { right: 0; top: 11%; transform: rotate(7deg); }
+  .next { margin-top: 28px; display: flex; align-items: center; gap: 24px; padding: 28px 32px; background: var(--bg2); box-shadow: inset 0 0 0 4px var(--line); }
+  .lock { width: 64px; height: 64px; flex: none; image-rendering: pixelated; }
+  .next h3 { font-family: var(--px); font-weight: 400; font-size: 15px; margin: 0 0 8px; }
+  .next p { margin: 0; color: var(--dim); }
+  @media (max-width: 900px) {
+    .game { grid-template-columns: 1fr; padding: 28px 22px; gap: 30px; }
+  }
+  @media (max-width: 420px) { .phone { border-width: 4px; border-radius: 16px; } }
+
+  /* ---- about ---- */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+  .about .card { background: var(--panel); padding: 30px; box-shadow: inset 0 0 0 4px var(--line); text-align: center; }
+  .about .card img { width: 100%; }
+  .about .card .px { font-size: 10px; color: var(--dim); margin-top: 16px; }
+  .about p { color: var(--dim); margin: 0 0 16px; }
+  .about p strong { color: var(--ink); }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .values div { background: var(--bg2); padding: 18px 16px; box-shadow: inset 0 0 0 2px var(--line); }
+  .values b { display: block; font-family: var(--px); font-weight: 400; font-size: 11px; margin-bottom: 8px; }
+  .values div:nth-child(1) b { color: var(--red); } .values div:nth-child(2) b { color: var(--yellow); } .values div:nth-child(3) b { color: var(--cyan); }
+  .values span { font-size: 14px; color: var(--dim); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 30px; } .about .card { max-width: 320px; margin: 0 auto; } .values { grid-template-columns: 1fr; } }
+
+  /* ---- contact ---- */
+  .coin { text-align: center; background: var(--panel); padding: 56px 24px; box-shadow: inset 0 0 0 4px var(--line); position: relative; }
+  .coin h2 { margin-bottom: 12px; }
+  .coin p { color: var(--dim); margin: 0 auto 28px; max-width: 520px; }
+  .coin .mail { font-family: var(--px); font-size: clamp(11px, 2.6vw, 15px); color: var(--yellow); word-break: break-all; }
+
+  footer { padding: 40px 0 50px; border-top: 4px solid var(--line); margin-top: 90px; font-size: 14px; color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+  footer .px { font-size: 10px; }
+
+  /* cookie-crumb burst (click the logo, or the Konami code) */
+  .crumb { position: fixed; width: 8px; height: 8px; z-index: 60; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <div class="mark" aria-hidden="true">
-    <div class="ray t"></div><div class="ray o"></div>
-    <div class="cookie"><i style="left:22px;top:20px"></i><i style="left:50px;top:30px"></i><i style="left:30px;top:52px"></i><i style="left:58px;top:58px"></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Divergent CuKi Studio, home"><img src="assets/icon.svg" alt=""><span>DIVERGENT <b>CuKi</b></span></a>
+    <nav aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#about">Studio</a>
+      <a href="#contact">Contact</a>
+      <a class="btn small navplay pix" href="https://nikluc.github.io/world-shifter/">▶ Play</a>
+    </nav>
   </div>
-  <h1>DIVERGENT<span>CuKi</span></h1>
-  <p class="motto">Different direction, same origin.</p>
-  <div class="games">
-    <a href="https://nikluc.github.io/world-shifter/">World Shifter<small>Rotate the world, land the ball. Free in your browser.</small></a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Divergent CuKi Studio</h1>
+      <img class="logo" id="logo" src="assets/logo.svg" alt="Divergent CuKi: a white beam hits a cookie and splits into a rainbow of arrows" width="800" height="640">
+      <p class="tag">Different direction, same origin.</p>
+      <p class="sub">An indie game studio making small, juicy games you can pick up in seconds and keep playing for hours.</p>
+      <div class="ctas">
+        <a class="btn pix" href="https://nikluc.github.io/world-shifter/">▶ Play World Shifter</a>
+        <a class="btn alt pix" href="#games">Our games</a>
+      </div>
+      <a class="press" href="#games">PRESS START ▼</a>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <p class="eyebrow">01 · SELECT GAME</p>
+      <h2>Our games</h2>
+      <div class="rule"></div>
+
+      <article class="game pix">
+        <div>
+          <span class="badge pix">OUT NOW · FREE IN YOUR BROWSER</span>
+          <h3><span class="w">WORLD</span> <span class="s">SHIFTER</span></h3>
+          <p>Don't move the ball. Move the world. Spin each level so the ball rolls, bounces and slides home, past spikes, ice, glue, portals and water.</p>
+          <ul class="chips"><li>Puzzle</li><li>Physics</li><li>One finger</li><li>Level builder</li><li>Online levels</li></ul>
+          <div class="stats">
+            <div><b>500</b><span>levels</span></div>
+            <div><b>∞</b><span>player levels</span></div>
+            <div><b>2P</b><span>race mode</span></div>
+          </div>
+          <a class="btn pix" href="https://nikluc.github.io/world-shifter/">▶ Play now</a>
+        </div>
+        <div class="phones" aria-label="World Shifter screenshots">
+          <div class="phone"><img src="assets/ws-play.jpg" alt="A level in the dark space theme: the ball waits on a ledge above red spikes" loading="lazy" width="390" height="760"></div>
+          <div class="phone"><img src="assets/ws-home.jpg" alt="World Shifter home screen with the world selector and Play button" loading="lazy" width="390" height="760"></div>
+          <div class="phone"><img src="assets/ws-play2.jpg" alt="A level in the pink candy theme with spikes and sticky glue walls" loading="lazy" width="390" height="760"></div>
+        </div>
+      </article>
+
+      <div class="next pix">
+        <canvas class="lock" id="lock" width="16" height="16" aria-hidden="true"></canvas>
+        <div>
+          <h3>??? · In the lab</h3>
+          <p>The next game is being playtested. Different direction, same origin. Check back soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="card pix">
+        <img src="assets/mark.svg" alt="" width="400" height="200">
+        <p class="px">ONE BEAM IN · MANY WAYS OUT</p>
+      </div>
+      <div>
+        <p class="eyebrow">02 · PLAYER 1</p>
+        <h2>The studio</h2>
+        <div class="rule"></div>
+        <p><strong>Divergent CuKi</strong> is a small, independent game studio. Our logo says it all: one beam of light goes into a cookie and comes out as a rainbow. Every game starts from the same place, a simple idea that's fun in the first ten seconds, and then heads somewhere nobody expected.</p>
+        <p>We build fast, play everything ourselves, and only ship what makes us smile.</p>
+        <div class="values">
+          <div><b>JUICY</b><span>Every tap, bounce and win should feel good.</span></div>
+          <div><b>FAIR</b><span>No pay-to-win. Rewards come from playing.</span></div>
+          <div><b>SNACKABLE</b><span>Easy to start, one more try, hard to put down.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="coin pix">
+        <p class="eyebrow">03 · INSERT COIN</p>
+        <h2>Say hello</h2>
+        <p>Found a bug, have an idea for a level, want to work with us, or just want to talk games? We read everything.</p>
+        <a class="mail" href="mailto:support@divergentcuki.com">support@divergentcuki.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="px">© <span id="yr">2026</span> DIVERGENT CuKi STUDIO</span>
+    <span>Headings in <a href="fonts/OFL.txt">Press Start 2P</a> (SIL Open Font License).</span>
   </div>
-  <footer>Contact: <a href="mailto:support@divergentcuki.com">support@divergentcuki.com</a></footer>
+</footer>
+
+<script>
+"use strict";
+document.getElementById("yr").textContent = new Date().getFullYear();
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- pixel starfield: drawn at 1/4 resolution, scaled up crisp ----
+const sc = document.getElementById("stars"), sx = sc.getContext("2d");
+let stars = [];
+function sizeStars() {
+  sc.width = Math.ceil(innerWidth / 4); sc.height = Math.ceil(innerHeight / 4);
+  const n = Math.round(sc.width * sc.height / 260);
+  const cols = ["#ffffff", "#bcd2ff", "#ffd93d", "#9b5cff", "#2fc4ff"];
+  stars = Array.from({ length: n }, () => ({ x: Math.random() * sc.width | 0, y: Math.random() * sc.height | 0,
+    c: cols[Math.random() < .8 ? (Math.random() * 2 | 0) : 2 + (Math.random() * 3 | 0)], p: Math.random() * 6.28, s: .5 + Math.random() * 2, v: .02 + Math.random() * .06 }));
+}
+function drawStars(t) {
+  sx.fillStyle = "#0c0820"; sx.fillRect(0, 0, sc.width, sc.height);
+  for (const s of stars) {
+    const a = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+    sx.globalAlpha = Math.round(a * 4) / 4; sx.fillStyle = s.c; sx.fillRect(s.x, s.y, 1, 1);
+    if (!calm) { s.x -= s.v; if (s.x < 0) s.x += sc.width; }
+  }
+  sx.globalAlpha = 1;
+  if (!calm) requestAnimationFrame(drawStars);
+}
+sizeStars(); addEventListener("resize", () => { sizeStars(); if (calm) drawStars(0); }); requestAnimationFrame(drawStars);
+
+// ---- the "next game" padlock, 16x16 pixel art ----
+(() => {
+  const L = ["......####......", ".....#....#.....", "....#......#....", "....#......#....", "....#......#....",
+    "..############..", "..#yyyyyyyyyy#..", "..#yYYYYYYYYy#..", "..#yYYY##YYYy#..", "..#yYYY##YYYy#..",
+    "..#yYYYY#YYYy#..", "..#yYYYY#YYYy#..", "..#yYYYYYYYYy#..", "..#yyyyyyyyyy#..", "..############..", "................"];
+  const g = document.getElementById("lock").getContext("2d"), C = { "#": "#b8b0dc", y: "#ff8a1f", Y: "#ffd93d" };
+  L.forEach((row, y) => [...row].forEach((ch, x) => { if (C[ch]) { g.fillStyle = C[ch]; g.fillRect(x, y, 1, 1); } }));
+})();
+
+// ---- cookie crumbs: click the logo (or enter the Konami code) ----
+function crumbs(x, y, n = 28) {
+  if (calm) return;
+  const cols = ["#e5a456", "#f6c77c", "#b86f2e", "#2e1a12", "#ff3b5c", "#ffd93d", "#3ee07a", "#2fc4ff", "#9b5cff"];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("div"); d.className = "crumb"; d.style.background = cols[i % cols.length];
+    document.body.appendChild(d);
+    let px = x, py = y, vx = (Math.random() - .5) * 14, vy = -6 - Math.random() * 10, life = 0;
+    const step = () => {
+      vy += .6; px += vx; py += vy; life++;
+      d.style.transform = `translate(${Math.round(px / 4) * 4}px, ${Math.round(py / 4) * 4}px)`;
+      if (life < 70 && py < innerHeight + 20) requestAnimationFrame(step); else d.remove();
+    };
+    step();
+  }
+}
+document.getElementById("logo").addEventListener("click", e => crumbs(e.clientX, e.clientY));
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+let kIdx = 0;
+addEventListener("keydown", e => {
+  kIdx = e.key === KONAMI[kIdx] ? kIdx + 1 : (e.key === KONAMI[0] ? 1 : 0);
+  if (kIdx === KONAMI.length) { kIdx = 0; for (let i = 0; i < 6; i++) setTimeout(() => crumbs(innerWidth * (.1 + .16 * i), innerHeight * .3, 40), i * 120); }
+});
+</script>
 </body>
 </html>
